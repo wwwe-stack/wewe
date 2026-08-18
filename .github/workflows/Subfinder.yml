@@ -1,4 +1,4 @@
-name: Sync Subfinder to Aliyun ACR
+name: Sync ChineseSubFinder to Aliyun ACR
 
 on:
   workflow_dispatch:
@@ -14,8 +14,8 @@ jobs:
           username: ${{ secrets.ALIYUN_USERNAME }}
           password: ${{ secrets.ALIYUN_PASSWORD }}
 
-      - name: Pull and Push Subfinder
+      - name: Pull and Push ChineseSubFinder
         run: |
-          docker pull subfinder/subfinder:latest
-          docker tag subfinder/subfinder:latest ${{ secrets.ALIYUN_REGISTRY }}/wewewong/1254:subfinder
+          docker pull allanpk716/chinesesubfinder:latest-lite
+          docker tag allanpk716/chinesesubfinder:latest-lite ${{ secrets.ALIYUN_REGISTRY }}/wewewong/1254:subfinder
           docker push ${{ secrets.ALIYUN_REGISTRY }}/wewewong/1254:subfinder
