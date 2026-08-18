@@ -16,6 +16,6 @@ jobs:
 
       - name: Pull and Push Mihomo
         run: |
-          docker pull metacubexd/mihomo:latest
-          docker tag metacubexd/mihomo:latest ${{ secrets.ALIYUN_REGISTRY }}/wewewong/1254:mihomo
+          docker pull metacubex/mihomo:latest
+          docker tag metacubex/mihomo:latest ${{ secrets.ALIYUN_REGISTRY }}/wewewong/1254:mihomo
           docker push ${{ secrets.ALIYUN_REGISTRY }}/wewewong/1254:mihomo
