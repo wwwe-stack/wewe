@@ -1,0 +1,21 @@
+name: Sync Subfinder to Aliyun ACR
+
+on:
+  workflow_dispatch:
+
+jobs:
+  sync-image:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Login to Aliyun ACR
+        uses: docker/login-action@v3
+        with:
+          registry: ${{ secrets.ALIYUN_REGISTRY }}
+          username: ${{ secrets.ALIYUN_USERNAME }}
+          password: ${{ secrets.ALIYUN_PASSWORD }}
+
+      - name: Pull and Push Subfinder
+        run: |
+          docker pull subfinder/subfinder:latest
+          docker tag subfinder/subfinder:latest ${{ secrets.ALIYUN_REGISTRY }}/wewewong/1254:subfinder
+          docker push ${{ secrets.ALIYUN_REGISTRY }}/wewewong/1254:subfinder
