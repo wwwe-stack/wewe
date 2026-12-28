@@ -16,8 +16,8 @@
 // @grant        GM_addStyle
 // @grant        unsafeWindow
 // @run-at       document-start
-// @downloadURL https://raw.githubusercontent.com/wwwe-stack/wewe/main/mwi-cn/MWI-Shopping-List-and-Crafting-Helper-CN.user.js
-// @updateURL https://raw.githubusercontent.com/wwwe-stack/wewe/main/mwi-cn/MWI-Shopping-List-and-Crafting-Helper-CN.user.js
+// @downloadURL https://cdn.jsdelivr.net/gh/wwwe-stack/wewe@main/mwi-cn/MWI-Shopping-List-and-Crafting-Helper-CN.user.js
+// @updateURL https://cdn.jsdelivr.net/gh/wwwe-stack/wewe@main/mwi-cn/MWI-Shopping-List-and-Crafting-Helper-CN.user.js
 // ==/UserScript==
 
 /*
