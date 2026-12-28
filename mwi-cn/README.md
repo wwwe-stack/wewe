@@ -4,19 +4,26 @@
 
 ## 安装
 
-点这个链接装进 Tampermonkey：
+在 Tampermonkey 里新建脚本，或直接打开这个链接：
 
 ```
-https://raw.githubusercontent.com/wwwe-stack/wewe/main/mwi-cn/MWI-Shopping-List-and-Crafting-Helper-CN.user.js
+https://cdn.jsdelivr.net/gh/wwwe-stack/wewe@main/mwi-cn/MWI-Shopping-List-and-Crafting-Helper-CN.user.js
 ```
+
+（备用地址：`https://raw.githubusercontent.com/wwwe-stack/wewe/main/mwi-cn/MWI-Shopping-List-and-Crafting-Helper-CN.user.js`）
 
 装完后把原版（`MWI Shopping List and Crafting Helper`）停用或删掉，避免两个脚本同时在 .com 上跑。
 
 ## 自动更新
 
-- 本脚本 `@updateURL` 指向本仓库 raw 文件，Tampermonkey 会照常自动更新。
-- GitHub Actions（`.github/workflows/mwi-cn-sync.yml`）每 6 小时从 Greasy Fork 拉一次原版，重新打补丁后提交；上游一更新，这边最多 6 小时内跟上。
+- 脚本的 `@updateURL` / `@downloadURL` 指向本仓库（jsDelivr CDN），Tampermonkey 照常自动更新。
 - 版本号 = 上游版本 + `.1`（如 `2.10.1.1`），保证比上游高、能被 TM 判成新版本。
+- 上游同步两条路（任一条生效即可）：
+  1. **本机计划任务**（已配置）：Windows 任务计划 `MWI-CN sync`，每 6 小时跑
+     `C:\Tools\mwi-cn\sync_local.py` → 经代理抓 Greasy Fork → 打补丁 → 有变化就推 GitHub 并 purge jsDelivr 缓存。日志 `C:\Tools\mwi-cn\sync.log`。
+  2. **GitHub Actions**（可选）：把 `mwi-cn/github-workflow.yml` 放到
+     `.github/workflows/mwi-cn-sync.yml` 即可云端每 6 小时同步。
+     （当前 PAT 没有 Workflows 权限，推不了 workflow 文件，需要手动放。）
 
 ## 补丁内容（`patch_cn.py`）
 
