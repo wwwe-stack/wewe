@@ -85,6 +85,12 @@ def main():
         log('FAIL push: %s %s' % (e.code, e.read().decode()[:200]))
         return 1
     log('pushed (%d bytes)' % len(patched))
+    try:
+        purge = 'https://purge.jsdelivr.net/gh/wwwe-stack/wewe@main/' + PATH
+        urllib.request.urlopen(purge, timeout=30).read()
+        log('purged jsdelivr cache')
+    except Exception as e:  # noqa: BLE001
+        log('purge failed: %r' % (e,))
     return 0
 
 
