@@ -14,6 +14,7 @@
   4. marketplace.json 硬编码 www.milkywayidle.com → location.origin
   5. 元数据：改名(CN)/换 namespace/版本号追加 .1/@updateURL 指向本仓库
 """
+import os
 import re
 import sys
 import urllib.request
@@ -152,15 +153,30 @@ def patch(src: str) -> str:
     return src
 
 
+def _fetch(url):
+    """GET url; try direct first, then local proxy (greasyfork is blocked on CN ISPs)."""
+    req = urllib.request.Request(url, headers={'User-Agent': 'pi-patch'})
+    proxy = os.environ.get('MWI_PROXY', 'http://127.0.0.1:10808')
+    openers = [urllib.request.build_opener()]
+    if proxy:
+        openers.append(urllib.request.build_opener(
+            urllib.request.ProxyHandler({'http': proxy, 'https': proxy})))
+    last = None
+    for op in openers:
+        try:
+            return op.open(req, timeout=45).read().decode('utf-8')
+        except Exception as e:  # noqa: BLE001
+            last = e
+    raise last
+
+
 def load(src_arg):
     if src_arg and (src_arg.startswith('http://') or src_arg.startswith('https://')):
-        req = urllib.request.Request(src_arg, headers={'User-Agent': 'pi-patch'})
-        return urllib.request.urlopen(req, timeout=60).read().decode('utf-8')
+        return _fetch(src_arg)
     if src_arg:
         with open(src_arg, encoding='utf-8') as f:
             return f.read()
-    req = urllib.request.Request(UPSTREAM, headers={'User-Agent': 'pi-patch'})
-    return urllib.request.urlopen(req, timeout=60).read().decode('utf-8')
+    return _fetch(UPSTREAM)
 
 
 def main():
