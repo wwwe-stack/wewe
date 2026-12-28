@@ -21,8 +21,8 @@ import urllib.request
 
 UPSTREAM = ('https://update.greasyfork.org/scripts/569474/'
             'MWI%20Shopping%20List%20and%20Crafting%20Helper.user.js')
-REPO_RAW = ('https://raw.githubusercontent.com/wwwe-stack/wewe/'
-            'main/mwi-cn/MWI-Shopping-List-and-Crafting-Helper-CN.user.js')
+REPO_RAW = ('https://cdn.jsdelivr.net/gh/wwwe-stack/wewe@main/'
+            'mwi-cn/MWI-Shopping-List-and-Crafting-Helper-CN.user.js')
 
 DYNAMIC_URLS_FN = r'''  // [CN patch] Translation bundle URLs are discovered at runtime from the
   // current origin (milkywayidle.com / milkywayidlecn.com) so bundle hash
